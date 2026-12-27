@@ -1,7 +1,7 @@
 {
   "category": "Слово Жизни (WOL)",
-  "name": "Обсидиан и золото",
-  "desc": "Montserrat CAPS, глубокая чёрная плашка и тёплый золотой акцент",
+  "name": "Montserrat + золото",
+  "desc": "Тёмная полупрозрачная плашка, белый CAPS и золотой заголовок",
   "is_custom": false,
   "config": {
     "merge_mode": "smart_2",
@@ -18,9 +18,9 @@
       "stroke_width": 0,
       "stroke_color": "#000000",
       "shadow_blur": 8,
-      "shadow_color": "rgba(0, 0, 0, 0.55)",
-      "bg_color": "#090B10",
-      "bg_opacity": 82,
+      "shadow_color": "rgba(0, 0, 0, 0.6)",
+      "bg_color": "#080A0F",
+      "bg_opacity": 78,
       "width_percent": 94,
       "max_width_px": 1820,
       "height_mode": "auto",

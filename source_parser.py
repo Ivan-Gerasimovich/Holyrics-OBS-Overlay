@@ -86,6 +86,8 @@ class _VisibleTextParser(HTMLParser):
         self._stack: list[tuple[str, bool, bool]] = []
         self._hidden_depth = 0
         self._header_depth = 0
+        self._sup_depth = 0
+        self._sup_parts: list[str] = []
 
     def _has_class(self, attrs: dict[str, str], class_name: str) -> bool:
         return class_name in attrs.get("class", "").lower().split()
@@ -120,6 +122,10 @@ class _VisibleTextParser(HTMLParser):
 
         if is_hidden:
             self._hidden_depth += 1
+        if self.extract_bible_header and not self._hidden_depth and not self._header_depth and tag == "sup":
+            self._sup_depth += 1
+            if self._sup_depth == 1:
+                self._sup_parts = []
         if not self._hidden_depth and not self._header_depth and tag in BLOCK_TAGS:
             self.parts.append("\n")
         self._stack.append((tag, is_hidden, is_header))
@@ -152,6 +158,14 @@ class _VisibleTextParser(HTMLParser):
                 self._hidden_depth = max(0, self._hidden_depth - 1)
             if self._header_depth:
                 self._header_depth = max(0, self._header_depth - 1)
+            if popped_tag == "sup" and self._sup_depth:
+                self._sup_depth -= 1
+                if self._sup_depth == 0:
+                    sup_text = "".join(self._sup_parts).strip()
+                    self._sup_parts = []
+                    # Ensure glued Holyrics verse numbers (e.g. <sup>1</sup>В начале) get a space.
+                    if sup_text.isdigit() and 1 <= int(sup_text) <= 176:
+                        self.parts.append(" ")
             if not self._hidden_depth and not was_header and not self._header_depth and popped_tag in BLOCK_TAGS:
                 self.parts.append("\n")
 
@@ -161,6 +175,8 @@ class _VisibleTextParser(HTMLParser):
         if self._header_depth:
             self.header_parts.append(data)
         else:
+            if self._sup_depth:
+                self._sup_parts.append(data)
             self.parts.append(data)
 
     def text(self) -> str:

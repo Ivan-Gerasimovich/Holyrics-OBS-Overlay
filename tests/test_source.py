@@ -124,3 +124,17 @@ def test_bible_header_version_tag_split_and_time_not_extracted() -> None:
     parenthetical = parse_bible_html("<div>Радуйтесь всегда в Господе (аминь)</div>")
     assert parenthetical.version == ""
     assert "(аминь)" in parenthetical.text
+
+
+def test_bible_sup_verse_numbers_get_spacing() -> None:
+    html = (
+        '<span class="bible-header">Быт 1:1-2</span>'
+        "<sup>1</sup>В начале сотворил Бог небо и землю. "
+        "<sup>2</sup>Земля же была безвидна и пуста."
+    )
+    source = parse_bible_html(html)
+    assert source.header == "Быт 1:1-2"
+    assert source.text == "1 В начале сотворил Бог небо и землю. 2 Земля же была безвидна и пуста."
+
+    ordinal = parse_bible_html("<div>В 10<sup>й</sup> день месяца</div>")
+    assert ordinal.text == "В 10й день месяца"

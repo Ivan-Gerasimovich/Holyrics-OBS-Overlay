@@ -139,6 +139,22 @@ def test_presets_data_matches_disk_presets() -> None:
         assert on_disk["config"] == expected["config"]
 
 
+def test_builtin_presets_use_dark_translucent_backing_and_white_text() -> None:
+    from presets_data import DEFAULT_PRESETS
+
+    for preset_id, preset in DEFAULT_PRESETS.items():
+        cfg = preset["config"]
+        for section in ("music", "bible"):
+            if section not in cfg:
+                continue
+            style = cfg[section]
+            assert style["text_color"].upper() == "#FFFFFF", f"{preset_id}.{section} text must be white"
+            assert 50 <= style["bg_opacity"] <= 85, f"{preset_id}.{section} needs translucent backing"
+            hex_bg = style["bg_color"].lstrip("#")
+            r, g, b = (int(hex_bg[i : i + 2], 16) for i in (0, 2, 4))
+            assert max(r, g, b) <= 20, f"{preset_id}.{section} backing must be dark neutral, got {style['bg_color']}"
+
+
 def test_auto_fit_and_bible_version_mode_validation() -> None:
     cfg = validate_config(
         {

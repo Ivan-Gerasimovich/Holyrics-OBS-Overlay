@@ -1,7 +1,7 @@
 {
   "category": "Библия",
-  "name": "Пергамент и бронза",
-  "desc": "Светлая журнальная карточка с тёмной сепией — шикарна на тёмной сцене",
+  "name": "Manrope + бронза",
+  "desc": "Полупрозрачная плашка, белый Manrope и тёплая бронзовая ссылка",
   "is_custom": false,
   "config": {
     "bible_version_mode": "hide",
@@ -12,14 +12,14 @@
       "letter_spacing": 0.2,
       "line_height": 1.4,
       "text_transform": "none",
-      "text_color": "#231B12",
+      "text_color": "#FFFFFF",
       "text_align": "center",
       "stroke_width": 0,
       "stroke_color": "#000000",
-      "shadow_blur": 0,
-      "shadow_color": "rgba(0, 0, 0, 0)",
-      "bg_color": "#F6F1E6",
-      "bg_opacity": 94,
+      "shadow_blur": 6,
+      "shadow_color": "rgba(0, 0, 0, 0.55)",
+      "bg_color": "#090B10",
+      "bg_opacity": 78,
       "width_percent": 88,
       "max_width_px": 1680,
       "height_mode": "auto",
@@ -27,7 +27,7 @@
       "border_radius": 14,
       "padding_x": 60,
       "padding_y": 26,
-      "header_color": "#9A6324",
+      "header_color": "#E8A849",
       "header_size": 22,
       "auto_fit": true
     }
