@@ -108,6 +108,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "padding_y": 22,
         "header_color": "#FFC72C",
         "header_size": 24,
+        "verse_num_scale": 54,
         "auto_fit": True,
     },
 }
@@ -128,6 +129,7 @@ NUMERIC_RANGES: dict[str, tuple[float, float]] = {
     "padding_x": (0, 200),
     "padding_y": (0, 200),
     "header_size": (8, 120),
+    "verse_num_scale": (30, 100),
 }
 
 STRING_CHOICES: dict[str, set[str]] = {

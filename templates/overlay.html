@@ -513,9 +513,15 @@ function appendBibleTextWithVerses(container, text, c) {
             }
 
             if (mode !== "hide") {
+                const rawScale = Number(c.verse_num_scale ?? 54);
+                const scale = Math.max(30, Math.min(100, Number.isFinite(rawScale) ? rawScale : 54));
                 const sup = document.createElement("sup");
                 sup.className = (!isStart && mode !== "newline") ? "verse-num inline" : "verse-num";
                 sup.style.color = accent;
+                sup.style.fontSize = `${(scale / 100).toFixed(2)}em`;
+                sup.style.verticalAlign = scale <= 70
+                    ? "0.38em"
+                    : `${(0.38 * (100 - scale) / 30).toFixed(2)}em`;
                 applyStroke(sup, Math.min(Number(c.stroke_width ?? 0), 1), c.stroke_color);
                 sup.textContent = digits;
                 container.appendChild(sup);

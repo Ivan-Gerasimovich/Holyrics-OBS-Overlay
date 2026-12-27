@@ -1445,6 +1445,7 @@
                             </div>
                         </div>
                     </div>
+                    <p class="hint" style="margin-top: 8px;">Эти цвета и размеры относятся <strong>только к песням</strong> (Припев / Куплет). Цвет и размеры Библии — во вкладке <strong>«Ещё» → «Стиль Библии»</strong>.</p>
 
                     <details class="advanced">
                         <summary>Геометрия и автоподгонка</summary>
@@ -1583,6 +1584,7 @@
                     <p class="hint" style="margin-top: 8px;">Ссылка в конце стиха («Ис 9:6») выносится в заголовок автоматически. Длинные куплеты (9+ строк) в режиме <code>smart_2</code> переходят на 4 строки.</p>
 
                     <div class="section-title section-gap">Стиль Библии</div>
+                    <p class="hint" style="margin: -2px 0 8px;">Независимо от песен — меняет только слайды Библии.</p>
                     <div class="grid-2">
                         <div class="control">
                             <label for="b_font_family">Шрифт</label>
@@ -1632,7 +1634,7 @@
                     </div>
                     <div class="grid-2 row-gap">
                         <div class="control">
-                            <label for="b_header_color">Цвет ссылки</label>
+                            <label for="b_header_color">Цвет ссылки и номеров</label>
                             <div class="color-row">
                                 <input type="color" id="b_header_color" data-section="bible" data-key="header_color">
                                 <span class="color-name">Акцент</span>
@@ -1640,8 +1642,14 @@
                             </div>
                         </div>
                         <div class="control">
-                            <label for="b_header_size">Размер ссылки <span class="value" data-value-for="b_header_size"></span></label>
-                            <input type="range" id="b_header_size" min="12" max="48" step="1" data-unit="px" data-section="bible" data-key="header_size">
+                            <label for="b_header_size">Размер места (сверху) <span class="value" data-value-for="b_header_size"></span></label>
+                            <input type="range" id="b_header_size" min="12" max="64" step="1" data-unit="px" data-section="bible" data-key="header_size">
+                        </div>
+                    </div>
+                    <div class="row-gap">
+                        <div class="control">
+                            <label for="b_verse_num_scale">Размер нумерации стихов <span class="value" data-value-for="b_verse_num_scale"></span></label>
+                            <input type="range" id="b_verse_num_scale" min="30" max="100" step="2" data-unit="%" data-section="bible" data-key="verse_num_scale">
                         </div>
                     </div>
 
