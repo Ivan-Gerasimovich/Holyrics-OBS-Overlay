@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import os
 from contextlib import asynccontextmanager
@@ -85,6 +86,14 @@ def _parse_poll_interval(raw: str | None, default: float = 0.35) -> float:
     return max(0.1, value)
 
 
+def _overlay_version() -> str:
+    path = TEMPLATES_DIR / "overlay.html"
+    try:
+        return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    except OSError:
+        return "0"
+
+
 def create_app(
     start_worker: bool = True,
     config_file: Path | str = CONFIG_FILE,
@@ -92,9 +101,10 @@ def create_app(
 ) -> FastAPI:
     engine = Engine(config_file=config_file, presets_dir=presets_dir)
     manager = ConnectionManager()
+    ui_version = _overlay_version()
 
     def build_payload() -> dict[str, Any]:
-        return {**engine.payload(), "clients": manager.count}
+        return {**engine.payload(), "clients": manager.count, "ui_version": ui_version}
 
     async def broadcast_state() -> None:
         await manager.broadcast(build_payload())

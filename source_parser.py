@@ -18,7 +18,8 @@ HIDDEN_STYLE_RE = re.compile(r"(?:display\s*:\s*none|visibility\s*:\s*hidden)", 
 HIDDEN_CLASS_RE = re.compile(r"\b(?:hidden|hide|sr-only)\b", re.IGNORECASE)
 REFERENCE_RE = re.compile(r"\d+\s*[:：]\s*\d+")
 TAG_RE = re.compile(r"<[^>]+>")
-WHITESPACE_RE = re.compile(r"[ \t\r\f\v\xa0]+")
+WHITESPACE_RE = re.compile(r"[ \t\r\f\v\xa0\u2009\u202f]+")
+ZERO_WIDTH_RE = re.compile(r"[\u200b-\u200d\ufeff\u2060]")
 
 KNOWN_BIBLE_VERSIONS = (
     r"RST(?:95|77)?|RSZ|SYNO|SYN|NRT|RBO(?:15)?|RSP|CARS[TA]?|CAS|IBS|BTP|BTI|KAZ|"
@@ -63,7 +64,8 @@ def _is_hidden_node(tag: str, attrs: dict[str, str]) -> bool:
 
 
 def _normalize_lines(raw: str) -> str:
-    lines = [WHITESPACE_RE.sub(" ", line).strip() for line in raw.split("\n")]
+    cleaned = ZERO_WIDTH_RE.sub("", raw)
+    lines = [WHITESPACE_RE.sub(" ", line).strip() for line in cleaned.split("\n")]
     return "\n".join(line for line in lines if line)
 
 

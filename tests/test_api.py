@@ -27,6 +27,7 @@ def test_initial_state(client: TestClient) -> None:
     assert data["preview"]["type"] == "empty"
     assert data["hold"] is False
     assert data["source_status"]["state"] == "disabled"
+    assert isinstance(data.get("ui_version"), str) and len(data["ui_version"]) >= 8
 
 
 def test_preview_does_not_change_live(client: TestClient) -> None:

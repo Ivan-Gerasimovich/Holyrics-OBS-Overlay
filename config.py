@@ -21,6 +21,7 @@ HEADER_MODES = {"top_line", "inline", "badge", "hide"}
 REPEAT_MODES = {"text", "hide", "badge"}
 DOTS_MODES = {"hide", "keep"}
 BIBLE_VERSION_MODES = {"hide", "keep"}
+BIBLE_VERSE_MODES = {"sup", "newline", "hide"}
 TRANSITION_MODES = {"fade", "slide_up", "slide_side", "scale", "wipe", "blur", "none"}
 HEIGHT_MODES = {"auto", "fixed"}
 TEXT_TRANSFORMS = {"none", "uppercase", "lowercase", "capitalize"}
@@ -50,6 +51,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "repeat_mode": "text",
     "dots_mode": "hide",
     "bible_version_mode": "hide",
+    "bible_verse_mode": "sup",
     "transition_mode": "slide_up",
     "transition_ms": 280,
     "music": {
@@ -217,6 +219,7 @@ def validate_config(data: dict[str, Any]) -> dict[str, Any]:
         "repeat_mode",
         "dots_mode",
         "bible_version_mode",
+        "bible_verse_mode",
         "transition_mode",
     ):
         if key in data:
@@ -227,6 +230,7 @@ def validate_config(data: dict[str, Any]) -> dict[str, Any]:
                 "repeat_mode": REPEAT_MODES,
                 "dots_mode": DOTS_MODES,
                 "bible_version_mode": BIBLE_VERSION_MODES,
+                "bible_verse_mode": BIBLE_VERSE_MODES,
                 "transition_mode": TRANSITION_MODES,
             }[key]
             if value not in choices:
@@ -335,6 +339,7 @@ def apply_preset_to_config(current: dict[str, Any], preset_data: dict[str, Any])
             "repeat_mode",
             "dots_mode",
             "bible_version_mode",
+            "bible_verse_mode",
             "transition_mode",
             "transition_ms",
         }:
@@ -442,6 +447,7 @@ def save_preset(
     elif scope == "bible":
         preset_config = {
             "bible_version_mode": validated["bible_version_mode"],
+            "bible_verse_mode": validated["bible_verse_mode"],
             "bible": validated["bible"],
         }
     else:

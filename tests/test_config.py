@@ -159,15 +159,19 @@ def test_auto_fit_and_bible_version_mode_validation() -> None:
     cfg = validate_config(
         {
             "bible_version_mode": "keep",
+            "bible_verse_mode": "newline",
             "music": {"auto_fit": False},
             "bible": {"auto_fit": True},
         }
     )
     assert cfg["bible_version_mode"] == "keep"
+    assert cfg["bible_verse_mode"] == "newline"
     assert cfg["music"]["auto_fit"] is False
     assert cfg["bible"]["auto_fit"] is True
     with pytest.raises(ConfigError):
         validate_config({"bible_version_mode": "strip_all"})
+    with pytest.raises(ConfigError):
+        validate_config({"bible_verse_mode": "invalid"})
     with pytest.raises(ConfigError):
         validate_config({"music": {"auto_fit": "yes"}})
 
