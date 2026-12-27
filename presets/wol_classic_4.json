@@ -1,0 +1,38 @@
+{
+  "category": "Слово Жизни (WOL)",
+  "name": "Тёплый уголь (4 строки)",
+  "desc": "Тёплая эспрессо-плашка, цвет слоновой кости и бронза",
+  "is_custom": false,
+  "config": {
+    "merge_mode": "smart_4",
+    "header_mode": "top_line",
+    "music": {
+      "font_family": "Montserrat",
+      "font_size": 32,
+      "font_weight": 700,
+      "letter_spacing": 0.9,
+      "line_height": 1.26,
+      "text_transform": "uppercase",
+      "text_color": "#FFF8EB",
+      "text_align": "center",
+      "stroke_width": 0,
+      "stroke_color": "#000000",
+      "shadow_blur": 6,
+      "shadow_color": "rgba(20, 12, 6, 0.55)",
+      "bg_color": "#1A130D",
+      "bg_opacity": 85,
+      "width_percent": 92,
+      "max_width_px": 1760,
+      "height_mode": "auto",
+      "bottom_offset": 32,
+      "border_radius": 12,
+      "padding_x": 42,
+      "padding_y": 16,
+      "header_color": "#E8A849",
+      "header_size": 20,
+      "badge_bg": "#E8A849",
+      "badge_color": "#1A1108",
+      "auto_fit": true
+    }
+  }
+}

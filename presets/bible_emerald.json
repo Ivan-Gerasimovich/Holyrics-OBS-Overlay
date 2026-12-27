@@ -1,0 +1,35 @@
+{
+  "category": "Библия",
+  "name": "Изумруд и мята",
+  "desc": "Спокойная глубокая зелень и мягкий мятный цвет ссылки",
+  "is_custom": false,
+  "config": {
+    "bible_version_mode": "hide",
+    "bible": {
+      "font_family": "Inter",
+      "font_size": 34,
+      "font_weight": 600,
+      "letter_spacing": 0.2,
+      "line_height": 1.42,
+      "text_transform": "none",
+      "text_color": "#F0FAF7",
+      "text_align": "center",
+      "stroke_width": 0,
+      "stroke_color": "#000000",
+      "shadow_blur": 5,
+      "shadow_color": "rgba(4, 24, 20, 0.45)",
+      "bg_color": "#0C1F1C",
+      "bg_opacity": 88,
+      "width_percent": 88,
+      "max_width_px": 1680,
+      "height_mode": "auto",
+      "bottom_offset": 38,
+      "border_radius": 16,
+      "padding_x": 58,
+      "padding_y": 24,
+      "header_color": "#5EEAD4",
+      "header_size": 22,
+      "auto_fit": true
+    }
+  }
+}

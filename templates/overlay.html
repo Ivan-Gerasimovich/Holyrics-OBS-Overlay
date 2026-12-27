@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Holyrics Studio Overlay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Manrope:wght@700;800&family=Montserrat:wght@700;800;900&family=Rubik:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            background: transparent;
+            overflow: hidden;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            background: transparent !important;
+            overflow: hidden;
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+        #stage {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        .slide-box {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+            will-change: transform, opacity;
+            transform: translate3d(0, 0, 0);
+        }
+        .slide-box.active {
+            opacity: 1;
+            z-index: 2;
+        }
+        .slide-box.exiting {
+            z-index: 1;
+        }
+
+        /* Enter / exit motion states driven by --t-ms and data-transition */
+        .slide-box[data-transition="fade"].enter-from { opacity: 0; }
+        .slide-box[data-transition="fade"].exit-to { opacity: 0; }
+
+        .slide-box[data-transition="slide_up"].enter-from {
+            opacity: 0;
+            transform: translate3d(0, 28px, 0);
+        }
+        .slide-box[data-transition="slide_up"].exit-to {
+            opacity: 0;
+            transform: translate3d(0, -18px, 0);
+        }
+
+        .slide-box[data-transition="slide_side"].enter-from {
+            opacity: 0;
+            transform: translate3d(-56px, 0, 0);
+        }
+        .slide-box[data-transition="slide_side"].exit-to {
+            opacity: 0;
+            transform: translate3d(56px, 0, 0);
+        }
+
+        .slide-box[data-transition="scale"].enter-from {
+            opacity: 0;
+            transform: scale(0.94) translate3d(0, 10px, 0);
+        }
+        .slide-box[data-transition="scale"].exit-to {
+            opacity: 0;
+            transform: scale(1.03);
+        }
+
+        .slide-box[data-transition="wipe"].enter-from {
+            opacity: 1;
+            clip-path: inset(0 100% 0 0);
+        }
+        .slide-box[data-transition="wipe"].active {
+            clip-path: inset(0 0% 0 0);
+        }
+        .slide-box[data-transition="wipe"].exit-to {
+            opacity: 0;
+            clip-path: inset(0 0% 0 0);
+        }
+
+        .slide-box[data-transition="blur"].enter-from {
+            opacity: 0;
+            filter: blur(12px);
+            transform: translate3d(0, 8px, 0);
+        }
+        .slide-box[data-transition="blur"].active {
+            filter: blur(0px);
+        }
+        .slide-box[data-transition="blur"].exit-to {
+            opacity: 0;
+            filter: blur(10px);
+            transform: translate3d(0, -6px, 0);
+        }
+
+        .slide-box.animating {
+            transition-property: opacity, transform, clip-path, filter;
+            transition-duration: var(--t-ms, 280ms);
+            transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .header-top-line {
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 2.5px;
+            display: block;
+            paint-order: stroke fill;
+            text-wrap: balance;
+        }
+        .badge-pill {
+            display: inline-block;
+            align-self: center;
+            padding: 0.28em 0.9em;
+            border-radius: 999px;
+            font-size: 16px;
+            line-height: 1.2;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            text-shadow: none;
+            -webkit-text-stroke: 0 transparent;
+        }
+        .bible-header {
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            paint-order: stroke fill;
+            text-wrap: balance;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bible-header::before,
+        .bible-header::after {
+            content: "";
+            display: inline-block;
+            width: 28px;
+            height: 2px;
+            background: currentColor;
+            opacity: 0.45;
+            border-radius: 2px;
+        }
+        .bible-header.align-left::before { display: none; }
+        .bible-header.align-right::after { display: none; }
+        .bible-body {
+            white-space: pre-line;
+            overflow-wrap: break-word;
+            paint-order: stroke fill;
+            text-wrap: balance;
+        }
+        .line-row {
+            margin: 2px 0;
+            overflow-wrap: break-word;
+            paint-order: stroke fill;
+            text-wrap: balance;
+        }
+        .repeat-tag {
+            display: inline-block;
+            background: rgba(255, 199, 44, 0.25);
+            color: #FFC72C;
+            border: 1.5px solid rgba(255, 199, 44, 0.6);
+            padding: 1px 8px;
+            border-radius: 6px;
+            font-size: 0.72em;
+            font-weight: 800;
+            margin-left: 8px;
+            vertical-align: middle;
+            letter-spacing: 0.5px;
+            text-shadow: none;
+            -webkit-text-stroke: 0 transparent;
+        }
+        .offline {
+            display: none;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 18px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .slide-box {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div id="stage">
+    <div id="layer-a" class="slide-box"></div>
+    <div id="layer-b" class="slide-box"></div>
+    <div id="offline" class="offline">NO SIGNAL</div>
+</div>
+
+<script>
+const channel = new URLSearchParams(location.search).get("channel") === "preview" ? "preview" : "live";
+const GENERIC_FONTS = new Set(["system-ui", "sans-serif", "serif", "monospace", "cursive", "fantasy", "ui-sans-serif"]);
+const app = {
+    config: null,
+    view: null,
+    ws: null,
+    watchdog: null,
+    reconnectTimer: null,
+    reconnectDelay: 1000,
+    exitTimer: null,
+    lastSignature: null,
+    lastContentKey: null,
+    activeLayer: 0,
+    hasActive: false,
+    lastPayload: null
+};
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function getLayers() {
+    return [document.getElementById("layer-a"), document.getElementById("layer-b")];
+}
+
+function getTransitionSettings(config) {
+    const mode = (config && config.transition_mode) || "slide_up";
+    const ms = Number(config && config.transition_ms !== undefined ? config.transition_ms : 280);
+    if (prefersReducedMotion.matches || mode === "none" || ms <= 0) {
+        return { mode: "none", ms: 0 };
+    }
+    return { mode, ms: Math.max(0, Math.min(1200, Math.round(ms))) };
+}
+
+function resetLayer(el) {
+    el.replaceChildren();
+    el.className = "slide-box";
+    el.removeAttribute("data-transition");
+    el.style.removeProperty("--t-ms");
+    el.style.removeProperty("filter");
+    el.style.removeProperty("clip-path");
+}
+
+function hexToRgba(hex, opacityPercent) {
+    hex = String(hex || "#000000").replace("#", "");
+    if (hex.length === 3) hex = hex.split("").map((c) => c + c).join("");
+    const r = parseInt(hex.substring(0, 2), 16) || 0;
+    const g = parseInt(hex.substring(2, 4), 16) || 0;
+    const b = parseInt(hex.substring(4, 6), 16) || 0;
+    const alpha = opacityPercent === undefined || opacityPercent === null
+        ? 0.8
+        : Math.max(0, Math.min(100, Number(opacityPercent))) / 100;
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+function buildFontFamily(family) {
+    const clean = String(family || "Montserrat").trim();
+    if (GENERIC_FONTS.has(clean.toLowerCase())) {
+        return `${clean}, "Montserrat", "Inter", system-ui, sans-serif`;
+    }
+    return `"${clean}", "Montserrat", "Inter", system-ui, sans-serif`;
+}
+
+function buildDropShadow(c) {
+    const blur = Number(c.shadow_blur ?? 0);
+    if (blur > 0) {
+        return `0 2px ${blur}px ${c.shadow_color || "rgba(0,0,0,0.9)"}`;
+    }
+    return "none";
+}
+
+function applyStroke(el, strokeWidth, strokeColor) {
+    const stroke = Number(strokeWidth ?? 0);
+    if (stroke > 0) {
+        el.style.webkitTextStroke = `${stroke * 2}px ${strokeColor || "#000000"}`;
+        el.style.paintOrder = "stroke fill";
+    } else {
+        el.style.webkitTextStroke = "0 transparent";
+    }
+}
+
+function badgeAlign(textAlign) {
+    if (textAlign === "left") return "flex-start";
+    if (textAlign === "right") return "flex-end";
+    return "center";
+}
+
+function isLightColor(hex) {
+    let clean = String(hex || "#000000").replace("#", "");
+    if (clean.length === 3) clean = clean.split("").map((c) => c + c).join("");
+    const r = parseInt(clean.substring(0, 2), 16) || 0;
+    const g = parseInt(clean.substring(2, 4), 16) || 0;
+    const b = parseInt(clean.substring(4, 6), 16) || 0;
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 155;
+}
+
+function styleBox(box, c) {
+    box.style.fontFamily = buildFontFamily(c.font_family);
+    box.style.fontSize = `${Number(c.font_size ?? 36)}px`;
+    box.style.fontWeight = String(c.font_weight ?? 800);
+    box.style.letterSpacing = `${Number(c.letter_spacing ?? 1)}px`;
+    box.style.lineHeight = String(c.line_height ?? 1.3);
+    box.style.textTransform = c.text_transform || "none";
+    box.style.color = c.text_color || "#FFFFFF";
+    box.style.textAlign = c.text_align || "center";
+    box.style.textShadow = buildDropShadow(c);
+    box.style.backgroundColor = hexToRgba(c.bg_color, c.bg_opacity);
+    const opacity = Number(c.bg_opacity ?? 80);
+    const radius = Number(c.border_radius ?? 10);
+    if (opacity > 0) {
+        const light = isLightColor(c.bg_color);
+        const edge = light ? "rgba(0, 0, 0, 0.12)" : "rgba(255, 255, 255, 0.10)";
+        box.style.boxShadow = light
+            ? "0 14px 36px rgba(0, 0, 0, 0.28)"
+            : "0 12px 36px rgba(0, 0, 0, 0.38)";
+        if (radius > 0) {
+            box.style.border = `1px solid ${edge}`;
+        } else {
+            box.style.border = "none";
+            box.style.borderTop = `1px solid ${edge}`;
+        }
+    } else {
+        box.style.boxShadow = "none";
+        box.style.border = "none";
+    }
+
+    box.style.width = `${Number(c.width_percent ?? 96)}%`;
+    box.style.maxWidth = `${Number(c.max_width_px ?? 1920)}px`;
+    box.style.bottom = `${Number(c.bottom_offset ?? 35)}px`;
+    box.style.borderRadius = `${radius}px`;
+    box.style.padding = `${Number(c.padding_y ?? 18)}px ${Number(c.padding_x ?? 40)}px`;
+    const isFixed = c.height_mode === "fixed";
+    box.style.height = isFixed ? `${Number(c.height_px ?? 160)}px` : "auto";
+    box.style.overflow = isFixed ? "hidden" : "visible";
+}
+
+function autoFitBox(box, c, isMusic) {
+    if (c.auto_fit === false || c.height_mode === "fixed") return;
+    // Lower-third broadcast ceiling at 1920x1080 so huge verses never swallow the camera feed.
+    const maxHeight = isMusic ? 255 : 285;
+    if (box.offsetHeight <= maxHeight) return;
+
+    const baseSize = Number(c.font_size ?? 36);
+    const minSize = Math.max(18, Math.round(baseSize * 0.48));
+    const baseLineHeight = Number(c.line_height ?? 1.3);
+    const baseLetterSpacing = Number(c.letter_spacing ?? 1);
+    const basePaddingY = Number(c.padding_y ?? 18);
+    const baseHeaderSize = Number(c.header_size ?? (isMusic ? 22 : 24));
+    const headerEl = box.querySelector(".header-top-line, .bible-header");
+    const badgeEl = box.querySelector(".badge-pill");
+
+    const applyScale = (fontSize) => {
+        const ratio = baseSize > 0 ? fontSize / baseSize : 1;
+        box.style.fontSize = `${fontSize}px`;
+        box.style.lineHeight = String(Math.max(1.18, baseLineHeight * (0.88 + 0.12 * ratio)));
+        box.style.letterSpacing = `${(baseLetterSpacing * ratio).toFixed(2)}px`;
+        const padY = Math.max(10, Math.round(basePaddingY * (0.65 + 0.35 * ratio)));
+        box.style.paddingTop = `${padY}px`;
+        box.style.paddingBottom = `${padY}px`;
+        if (headerEl) {
+            const hs = Math.max(14, Math.round(baseHeaderSize * (0.65 + 0.35 * ratio)));
+            headerEl.style.fontSize = `${hs}px`;
+            headerEl.style.marginBottom = `${Math.max(5, Math.round(8 * ratio))}px`;
+        }
+        if (badgeEl) {
+            const bs = Math.max(11, Math.round(baseHeaderSize * 0.75 * (0.65 + 0.35 * ratio)));
+            badgeEl.style.fontSize = `${bs}px`;
+            badgeEl.style.marginBottom = `${Math.max(5, Math.round(10 * ratio))}px`;
+        }
+    };
+
+    let lo = minSize;
+    let hi = baseSize;
+    let best = minSize;
+    while (lo <= hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        applyScale(mid);
+        if (box.offsetHeight <= maxHeight) {
+            best = mid;
+            lo = mid + 1;
+        } else {
+            hi = mid - 1;
+        }
+    }
+    applyScale(best);
+}
+
+function normalizeLine(line) {
+    if (typeof line === "string") return { text: line, repeat: null };
+    if (!line || typeof line !== "object") return { text: "", repeat: null };
+    return { text: String(line.text || ""), repeat: line.repeat || null };
+}
+
+function lineElement(line, c) {
+    const row = document.createElement("div");
+    row.className = "line-row";
+    applyStroke(row, c.stroke_width, c.stroke_color);
+    row.appendChild(document.createTextNode(line.text));
+    if (line.repeat) {
+        const badge = document.createElement("span");
+        badge.className = "repeat-tag";
+        const accent = c.header_color || "#FFC72C";
+        badge.style.color = accent;
+        badge.style.background = `color-mix(in srgb, ${accent} 22%, transparent)`;
+        badge.style.borderColor = `color-mix(in srgb, ${accent} 60%, transparent)`;
+        badge.textContent = `×${line.repeat}`;
+        row.appendChild(badge);
+    }
+    return row;
+}
+
+function renderMusic(box, view, c) {
+    const headerSize = Number(c.header_size ?? 22);
+    if (view.top_header && app.config.header_mode === "top_line") {
+        const header = document.createElement("div");
+        header.className = "header-top-line";
+        header.style.color = c.header_color || "#FFC72C";
+        header.style.fontSize = `${headerSize}px`;
+        // Cap header stroke so small uppercase text stays crisp and legible.
+        applyStroke(header, Math.min(Number(c.stroke_width ?? 0), 2), c.stroke_color);
+        header.textContent = view.top_header;
+        box.appendChild(header);
+    } else if (view.badge && app.config.header_mode === "badge") {
+        const badge = document.createElement("div");
+        badge.className = "badge-pill";
+        badge.style.background = c.badge_bg || "#FFB800";
+        badge.style.color = c.badge_color || "#000000";
+        badge.style.fontSize = `${Math.max(10, Math.round(headerSize * 0.75))}px`;
+        badge.style.alignSelf = badgeAlign(c.text_align);
+        badge.textContent = view.badge;
+        box.appendChild(badge);
+    }
+
+    for (const rawLine of view.lines || []) {
+        const line = normalizeLine(rawLine);
+        if (line.text) box.appendChild(lineElement(line, c));
+    }
+}
+
+function renderBible(box, view, c) {
+    if (view.header) {
+        const header = document.createElement("div");
+        const align = c.text_align || "center";
+        header.className = `bible-header align-${align}`;
+        header.style.color = c.header_color || "#FFC72C";
+        header.style.fontSize = `${Number(c.header_size ?? 24)}px`;
+        header.style.alignSelf = badgeAlign(align);
+        applyStroke(header, Math.min(Number(c.stroke_width ?? 0), 2), c.stroke_color);
+        header.textContent = view.header;
+        box.appendChild(header);
+    }
+    const body = document.createElement("div");
+    body.className = "bible-body";
+    applyStroke(body, c.stroke_width, c.stroke_color);
+    body.textContent = view.bible_text || "";
+    box.appendChild(body);
+}
+
+function hasContent(view) {
+    return Boolean(
+        view &&
+        view.type !== "empty" &&
+        ((view.lines && view.lines.length) || view.bible_text || view.badge || view.top_header)
+    );
+}
+
+function populateLayer(box, view, c, isMusic) {
+    box.replaceChildren();
+    styleBox(box, c);
+    if (isMusic) renderMusic(box, view, c);
+    else renderBible(box, view, c);
+    autoFitBox(box, c, isMusic);
+}
+
+function clearScreen(instant = false) {
+    const layers = getLayers();
+    clearTimeout(app.exitTimer);
+    if (!app.hasActive || instant) {
+        layers.forEach(resetLayer);
+        app.hasActive = false;
+        app.lastContentKey = null;
+        return;
+    }
+    const { mode, ms } = getTransitionSettings(app.config);
+    const outLayer = layers[app.activeLayer];
+    const otherLayer = layers[1 - app.activeLayer];
+    resetLayer(otherLayer);
+    if (mode === "none" || ms === 0) {
+        resetLayer(outLayer);
+        app.hasActive = false;
+        app.lastContentKey = null;
+        return;
+    }
+    outLayer.dataset.transition = mode;
+    outLayer.style.setProperty("--t-ms", `${ms}ms`);
+    outLayer.className = "slide-box exiting animating exit-to";
+    app.hasActive = false;
+    app.lastContentKey = null;
+    app.exitTimer = setTimeout(() => {
+        if (!outLayer.classList.contains("active")) resetLayer(outLayer);
+    }, ms + 60);
+}
+
+function showOffline(show) {
+    const offline = document.getElementById("offline");
+    offline.style.display = show && channel === "preview" ? "block" : "none";
+}
+
+function render(payload, options = {}) {
+    if (!payload || !payload.config) return;
+    app.lastPayload = payload;
+    const view = payload[channel] || payload.live || payload.state;
+    const contentKey = JSON.stringify(view);
+    const signature = JSON.stringify({
+        config: {
+            header_mode: payload.config.header_mode,
+            bible_version_mode: payload.config.bible_version_mode,
+            transition_mode: payload.config.transition_mode,
+            transition_ms: payload.config.transition_ms,
+            music: payload.config.music,
+            bible: payload.config.bible
+        },
+        view
+    });
+    if (!options.forceTransition && signature === app.lastSignature) return;
+    app.lastSignature = signature;
+
+    app.config = payload.config;
+    app.view = view;
+
+    if (!hasContent(view)) {
+        clearScreen(false);
+        return;
+    }
+
+    const isMusic = view.type === "music";
+    const c = isMusic ? payload.config.music : payload.config.bible;
+    if (!c) return;
+
+    const layers = getLayers();
+    const contentChanged = options.forceTransition || !app.hasActive || contentKey !== app.lastContentKey;
+    app.lastContentKey = contentKey;
+
+    // Style-only tweak on the same slide: update active layer in place with zero flash.
+    if (!contentChanged) {
+        const cur = layers[app.activeLayer];
+        populateLayer(cur, view, c, isMusic);
+        cur.className = "slide-box active";
+        return;
+    }
+
+    clearTimeout(app.exitTimer);
+    const { mode, ms } = getTransitionSettings(payload.config);
+    const oldIdx = app.activeLayer;
+    const newIdx = 1 - oldIdx;
+    const outLayer = layers[oldIdx];
+    const inLayer = layers[newIdx];
+
+    if (mode === "none" || ms === 0) {
+        resetLayer(outLayer);
+        populateLayer(inLayer, view, c, isMusic);
+        inLayer.className = "slide-box active";
+        app.activeLayer = newIdx;
+        app.hasActive = true;
+        return;
+    }
+
+    // Prepare outgoing layer (only if it was actually visible).
+    if (app.hasActive) {
+        outLayer.dataset.transition = mode;
+        outLayer.style.setProperty("--t-ms", `${ms}ms`);
+        outLayer.className = "slide-box exiting animating exit-to";
+    } else {
+        resetLayer(outLayer);
+    }
+
+    // Prepare incoming layer at its starting offset/opacity, then flush layout
+    // so the browser reliably animates into the active state.
+    resetLayer(inLayer);
+    populateLayer(inLayer, view, c, isMusic);
+    inLayer.dataset.transition = mode;
+    inLayer.style.setProperty("--t-ms", `${ms}ms`);
+    inLayer.className = "slide-box enter-from";
+    void inLayer.offsetWidth;
+    inLayer.className = "slide-box active animating";
+
+    app.activeLayer = newIdx;
+    app.hasActive = true;
+    app.exitTimer = setTimeout(() => {
+        if (!outLayer.classList.contains("active")) resetLayer(outLayer);
+        // Clean transition artifacts once settled for zero steady-state GPU cost.
+        if (inLayer.classList.contains("active")) {
+            inLayer.classList.remove("animating");
+            inLayer.style.removeProperty("filter");
+            inLayer.style.removeProperty("clip-path");
+        }
+    }, ms + 60);
+}
+
+// Allow same-origin Cockpit preview to replay the active transition without affecting OBS.
+window.addEventListener("message", (event) => {
+    if (event.origin !== window.location.origin) return;
+    if (event.data && event.data.type === "replay-transition" && app.lastPayload) {
+        render(app.lastPayload, { forceTransition: true });
+    }
+});
+
+function armWatchdog() {
+    clearTimeout(app.watchdog);
+    // Server sends a heartbeat every 4s; 15s avoids false flashes on brief stalls.
+    app.watchdog = setTimeout(() => {
+        app.lastSignature = null;
+        clearScreen();
+        showOffline(true);
+    }, 15000);
+}
+
+function connect() {
+    clearTimeout(app.reconnectTimer);
+    const protocol = location.protocol === "https:" ? "wss:" : "ws:";
+    const ws = new WebSocket(`${protocol}//${location.host}/ws?channel=${channel}`);
+    app.ws = ws;
+
+    ws.onopen = () => {
+        app.reconnectDelay = 1000;
+        app.lastSignature = null;
+        showOffline(false);
+        armWatchdog();
+    };
+    ws.onmessage = (event) => {
+        try {
+            render(JSON.parse(event.data));
+            showOffline(false);
+            armWatchdog();
+        } catch (error) {
+            console.error("overlay: bad payload", error);
+        }
+    };
+    ws.onerror = () => {
+        try { ws.close(); } catch (error) { /* ignore */ }
+    };
+    ws.onclose = () => {
+        app.lastSignature = null;
+        clearScreen();
+        showOffline(true);
+        const delay = app.reconnectDelay;
+        app.reconnectDelay = Math.min(8000, Math.round(delay * 1.5));
+        app.reconnectTimer = setTimeout(connect, delay);
+    };
+}
+
+connect();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "category": "Библия",
+  "name": "Пергамент и бронза",
+  "desc": "Светлая журнальная карточка с тёмной сепией — шикарна на тёмной сцене",
+  "is_custom": false,
+  "config": {
+    "bible_version_mode": "hide",
+    "bible": {
+      "font_family": "Manrope",
+      "font_size": 34,
+      "font_weight": 700,
+      "letter_spacing": 0.2,
+      "line_height": 1.4,
+      "text_transform": "none",
+      "text_color": "#231B12",
+      "text_align": "center",
+      "stroke_width": 0,
+      "stroke_color": "#000000",
+      "shadow_blur": 0,
+      "shadow_color": "rgba(0, 0, 0, 0)",
+      "bg_color": "#F6F1E6",
+      "bg_opacity": 94,
+      "width_percent": 88,
+      "max_width_px": 1680,
+      "height_mode": "auto",
+      "bottom_offset": 40,
+      "border_radius": 14,
+      "padding_x": 60,
+      "padding_y": 26,
+      "header_color": "#9A6324",
+      "header_size": 22,
+      "auto_fit": true
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "category": "Слово Жизни (WOL)",
+  "name": "ТВ-полоса — Лёд и графит",
+  "desc": "От края до края, графитовая полоса и холодный синий акцент",
+  "is_custom": false,
+  "config": {
+    "merge_mode": "smart_2",
+    "header_mode": "top_line",
+    "music": {
+      "font_family": "Inter",
+      "font_size": 38,
+      "font_weight": 700,
+      "letter_spacing": 0.8,
+      "line_height": 1.28,
+      "text_transform": "uppercase",
+      "text_color": "#F8FAFC",
+      "text_align": "center",
+      "stroke_width": 0,
+      "stroke_color": "#000000",
+      "shadow_blur": 6,
+      "shadow_color": "rgba(0, 0, 0, 0.45)",
+      "bg_color": "#0B111C",
+      "bg_opacity": 88,
+      "width_percent": 100,
+      "max_width_px": 1920,
+      "height_mode": "auto",
+      "bottom_offset": 0,
+      "border_radius": 0,
+      "padding_x": 76,
+      "padding_y": 22,
+      "header_color": "#60A5FA",
+      "header_size": 21,
+      "badge_bg": "#3B82F6",
+      "badge_color": "#FFFFFF",
+      "auto_fit": true
+    }
+  }
+}

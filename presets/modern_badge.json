@@ -1,0 +1,38 @@
+{
+  "category": "Современные титры",
+  "name": "Индиго и лаванда",
+  "desc": "Глубокий сине-фиолетовый фон с ярким индиго-бейджем",
+  "is_custom": false,
+  "config": {
+    "merge_mode": "smart_2",
+    "header_mode": "badge",
+    "music": {
+      "font_family": "Inter",
+      "font_size": 36,
+      "font_weight": 700,
+      "letter_spacing": 0.5,
+      "line_height": 1.3,
+      "text_transform": "uppercase",
+      "text_color": "#F6F7FF",
+      "text_align": "center",
+      "stroke_width": 0,
+      "stroke_color": "#000000",
+      "shadow_blur": 6,
+      "shadow_color": "rgba(10, 8, 30, 0.5)",
+      "bg_color": "#14112E",
+      "bg_opacity": 86,
+      "width_percent": 90,
+      "max_width_px": 1720,
+      "height_mode": "auto",
+      "bottom_offset": 38,
+      "border_radius": 18,
+      "padding_x": 46,
+      "padding_y": 20,
+      "header_color": "#A78BFA",
+      "header_size": 22,
+      "badge_bg": "#7C6CF6",
+      "badge_color": "#FFFFFF",
+      "auto_fit": true
+    }
+  }
+}

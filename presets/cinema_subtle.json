@@ -1,0 +1,38 @@
+{
+  "category": "Минимал",
+  "name": "Кино — Тёплый крем",
+  "desc": "Без плашки, мягкий шрифт Manrope цвета топлёного молока",
+  "is_custom": false,
+  "config": {
+    "merge_mode": "smart_2",
+    "header_mode": "top_line",
+    "music": {
+      "font_family": "Manrope",
+      "font_size": 40,
+      "font_weight": 800,
+      "letter_spacing": 0.4,
+      "line_height": 1.28,
+      "text_transform": "none",
+      "text_color": "#FEF6E4",
+      "text_align": "center",
+      "stroke_width": 1,
+      "stroke_color": "#000000",
+      "shadow_blur": 22,
+      "shadow_color": "rgba(0, 0, 0, 0.92)",
+      "bg_color": "#000000",
+      "bg_opacity": 0,
+      "width_percent": 90,
+      "max_width_px": 1720,
+      "height_mode": "auto",
+      "bottom_offset": 52,
+      "border_radius": 0,
+      "padding_x": 32,
+      "padding_y": 12,
+      "header_color": "#D6A868",
+      "header_size": 20,
+      "badge_bg": "#D6A868",
+      "badge_color": "#1C1306",
+      "auto_fit": true
+    }
+  }
+}

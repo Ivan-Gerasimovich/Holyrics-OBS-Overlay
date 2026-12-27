@@ -1,0 +1,38 @@
+{
+  "category": "Современные титры",
+  "name": "Светлая — Молочная капсула",
+  "desc": "Контрастный светлый фон, тёмный графитовый текст и синий бейдж",
+  "is_custom": false,
+  "config": {
+    "merge_mode": "smart_2",
+    "header_mode": "badge",
+    "music": {
+      "font_family": "Inter",
+      "font_size": 35,
+      "font_weight": 800,
+      "letter_spacing": 0.4,
+      "line_height": 1.28,
+      "text_transform": "none",
+      "text_color": "#141821",
+      "text_align": "center",
+      "stroke_width": 0,
+      "stroke_color": "#000000",
+      "shadow_blur": 0,
+      "shadow_color": "rgba(0, 0, 0, 0)",
+      "bg_color": "#F4F2EC",
+      "bg_opacity": 92,
+      "width_percent": 86,
+      "max_width_px": 1660,
+      "height_mode": "auto",
+      "bottom_offset": 38,
+      "border_radius": 20,
+      "padding_x": 48,
+      "padding_y": 20,
+      "header_color": "#2563EB",
+      "header_size": 21,
+      "badge_bg": "#2563EB",
+      "badge_color": "#FFFFFF",
+      "auto_fit": true
+    }
+  }
+}

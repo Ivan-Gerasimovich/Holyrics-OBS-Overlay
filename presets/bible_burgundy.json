@@ -1,0 +1,35 @@
+{
+  "category": "Библия",
+  "name": "Бордо и шампань (слева)",
+  "desc": "Торжественный винный фон, кремовый стих по левому краю",
+  "is_custom": false,
+  "config": {
+    "bible_version_mode": "hide",
+    "bible": {
+      "font_family": "Manrope",
+      "font_size": 34,
+      "font_weight": 700,
+      "letter_spacing": 0.2,
+      "line_height": 1.4,
+      "text_transform": "none",
+      "text_color": "#FFF6EE",
+      "text_align": "left",
+      "stroke_width": 0,
+      "stroke_color": "#000000",
+      "shadow_blur": 5,
+      "shadow_color": "rgba(24, 6, 12, 0.5)",
+      "bg_color": "#240F17",
+      "bg_opacity": 88,
+      "width_percent": 88,
+      "max_width_px": 1680,
+      "height_mode": "auto",
+      "bottom_offset": 40,
+      "border_radius": 14,
+      "padding_x": 56,
+      "padding_y": 24,
+      "header_color": "#EAB676",
+      "header_size": 22,
+      "auto_fit": true
+    }
+  }
+}

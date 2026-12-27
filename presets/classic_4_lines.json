@@ -1,0 +1,38 @@
+{
+  "category": "Классика",
+  "name": "Слива и розовое золото (4 строки)",
+  "desc": "Благородная сливовая плашка и пудрово-розовый бейдж",
+  "is_custom": false,
+  "config": {
+    "merge_mode": "smart_4",
+    "header_mode": "badge",
+    "music": {
+      "font_family": "Montserrat",
+      "font_size": 34,
+      "font_weight": 800,
+      "letter_spacing": 0.8,
+      "line_height": 1.26,
+      "text_transform": "uppercase",
+      "text_color": "#FDF4F6",
+      "text_align": "center",
+      "stroke_width": 0,
+      "stroke_color": "#000000",
+      "shadow_blur": 6,
+      "shadow_color": "rgba(22, 8, 22, 0.5)",
+      "bg_color": "#1F1221",
+      "bg_opacity": 85,
+      "width_percent": 90,
+      "max_width_px": 1720,
+      "height_mode": "auto",
+      "bottom_offset": 34,
+      "border_radius": 16,
+      "padding_x": 42,
+      "padding_y": 18,
+      "header_color": "#F4A5AE",
+      "header_size": 21,
+      "badge_bg": "#F4A5AE",
+      "badge_color": "#260B11",
+      "auto_fit": true
+    }
+  }
+}

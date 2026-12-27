@@ -1,0 +1,38 @@
+{
+  "category": "Современные титры",
+  "name": "Сланцевый лёд",
+  "desc": "Полупрозрачная синяя капсула с нежно-голубым бейджем",
+  "is_custom": false,
+  "config": {
+    "merge_mode": "smart_2",
+    "header_mode": "badge",
+    "music": {
+      "font_family": "Inter",
+      "font_size": 36,
+      "font_weight": 700,
+      "letter_spacing": 0.6,
+      "line_height": 1.3,
+      "text_transform": "uppercase",
+      "text_color": "#F0F8FF",
+      "text_align": "center",
+      "stroke_width": 0,
+      "stroke_color": "#000000",
+      "shadow_blur": 10,
+      "shadow_color": "rgba(5, 16, 30, 0.7)",
+      "bg_color": "#0F1E33",
+      "bg_opacity": 64,
+      "width_percent": 84,
+      "max_width_px": 1640,
+      "height_mode": "auto",
+      "bottom_offset": 38,
+      "border_radius": 26,
+      "padding_x": 46,
+      "padding_y": 20,
+      "header_color": "#7DD3FC",
+      "header_size": 21,
+      "badge_bg": "#7DD3FC",
+      "badge_color": "#082032",
+      "auto_fit": true
+    }
+  }
+}
